@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="robots" content="noindex">
+<title>Housebroken: your bot, house-trained</title>
+<meta name="description" content="A self-hosted futures bot toolkit. You bring the strategy. It turns down orders that break the limits you set. Still in development.">
+<meta name="theme-color" content="#ff5a1f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%201000%22%20role%3D%22img%22%20aria-label%3D%22Housebroken%22%3E%3Cpath%20fill%3D%22%23ff5a1f%22%20d%3D%22M0%200h1000v1000H0z%22%2F%3E%3Cg%20transform%3D%22translate(160.79999999999995%20129)%20scale(1.06)%22%3E%3Cpath%20fill%3D%22%23141210%22%20fill-rule%3D%22evenodd%22%20d%3D%22M0%200L156%200L156%20264L484%20264L484%200L640%200L640%20700L484%20700L484%20396L156%20396L156%20700L0%20700Z%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M156%20396L484%20396L578%20640L250%20640Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<style>
+/* The block letters are our own font, drawn in logo/housebroken/letters.mjs. All capitals. */
+@font-face{font-family:Block;src:url(data:font/woff2;base64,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) format("woff2")}
+:root{--sign:#ff5a1f;--ink:#141210;--grey:#5a5754;--block:Block,Impact,"Arial Narrow",sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:17px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+h1,h2,h3,summary,.btn,.tag{font-family:var(--block);font-weight:400;line-height:1}
+h2{font-size:clamp(38px,8.4vw,72px);line-height:.92;text-wrap:balance}
+h3{font-size:clamp(24px,5vw,32px)}
+h3,summary,.btn,.floor h2{letter-spacing:.025em}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+section{padding:72px 0;scroll-margin-top:12px}
+p,li,td,caption{max-width:62ch}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:2}
+.btn{display:inline-block;font-size:23px;background:var(--ink);color:#fff;border:0;padding:17px 22px 15px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#fff;color:var(--ink)}
+.btn[disabled]{background:#6d3a22;color:#fff;cursor:not-allowed}
+
+/* Header and hero */
+.hero{background:var(--sign);overflow-x:clip}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px}
+.mark svg{display:block;height:26px;width:auto}
+.mark{font:23px/1 var(--block);text-decoration:none}
+.top nav{display:flex;gap:24px}
+.top nav a{padding:10px 0;font-weight:700;font-size:16px}
+h1{font-size:clamp(44px,14.6vw,112px);line-height:.88;margin:26px 0 24px}
+h1 span{display:block;white-space:nowrap}
+.hero p{font-size:20px;line-height:1.4;max-width:34em}
+.hero .btn{margin:26px 0 16px}
+.hero .small{font-size:16px}
+
+/* The house: the H from the logo. The flap opens when an order may leave. */
+.house{display:block;width:min(100%,350px);margin:34px 0 -1px}
+.flap,.slip{transform-box:fill-box;transform-origin:50% 0;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.slip{transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.house text{font-family:var(--block)}
+.no{opacity:0}
+.house.shut .no{opacity:1}
+.house.shut .flap{animation:rattle .38s}
+.house.open .flap{transform:skewX(21deg) scaleY(.82)}
+.house.open .slip{transform:translate(378px,26px) rotate(-5deg)}
+@keyframes rattle{20%{transform:skewX(5deg)}45%{transform:skewX(-4deg)}70%{transform:skewX(2deg)}}
+
+.floor{background:var(--ink);color:#fff;padding:30px 0 44px}
+.floor .wrap{display:grid;gap:24px}
+.floor h2{font-size:32px;margin-bottom:6px}
+.floor .note{color:#c9c5c1;font-size:16px}
+.checks{display:grid;align-content:start}
+.checks label{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
+.checks input{width:22px;height:22px;accent-color:var(--sign);flex:none}
+.floor .btn{margin-top:18px;background:var(--sign);color:var(--ink)}
+.floor .btn:hover{background:#fff}
+.verdict{margin-top:18px;min-height:112px}
+.verdict b{display:block;font:400 44px/1 var(--block);margin-bottom:6px}
+
+/* House rules */
+.rules{list-style:none;padding:0;counter-reset:r;margin-top:40px;border-bottom:4px solid var(--ink)}
+.rules li{counter-increment:r;max-width:none;display:grid;grid-template-columns:52px 1fr;gap:4px 0;border-top:4px solid var(--ink);padding:18px 0 22px}
+.rules li::before{content:counter(r);font:clamp(38px,8vw,58px)/.9 var(--block);grid-row:span 2}
+.rules h3{font-size:clamp(26px,6.4vw,42px);line-height:.95}
+.lead{font-size:20px;line-height:1.4;margin-top:18px}
+
+/* Status */
+.status-table{background:#ebeae8}
+table{width:100%;border-collapse:collapse;margin-top:26px}
+caption{text-align:left;padding-bottom:20px}
+th,td{text-align:left;padding:15px 18px 15px 0;border-top:1px solid #a8a4a0;vertical-align:top}
+thead th{border:0;font-size:15px;color:var(--grey);padding-bottom:8px}
+tbody th{width:29%}
+td:nth-child(2){width:19%;white-space:nowrap;font-weight:700}
+td:nth-child(2)::before{content:"";display:inline-block;width:13px;height:13px;border:2px solid var(--ink);margin-right:9px;vertical-align:-1px}
+.st-in::before{background:var(--ink)}
+.st-part::before{background:linear-gradient(var(--ink),var(--ink)) 0 0/50% 100% no-repeat}
+
+/* In the box */
+.box{background:var(--ink);color:#fff}
+.two{display:grid;gap:52px}
+.two h2{margin-bottom:22px}
+.two ul{list-style:none;padding:0}
+.two li{padding:13px 0;border-top:1px solid #57524e}
+.plain{padding-top:0}
+.plain ul,.price ul{padding-left:20px;margin-top:14px}
+.plain li,.price li{margin-bottom:9px}
+.plain p{margin-top:12px}
+.price{display:grid;gap:28px}
+.tag{font-size:clamp(84px,20vw,150px);margin-top:16px}
+
+.faq{margin-top:30px;border-bottom:1px solid var(--ink)}
+details{border-top:1px solid var(--ink)}
+summary{font-size:clamp(22px,5vw,28px);padding:17px 0 15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:20px;height:20px;background:linear-gradient(var(--ink),var(--ink)) 50%/100% 5px no-repeat,linear-gradient(var(--ink),var(--ink)) 50%/5px 100% no-repeat}
+[open]>summary::after{background-size:100% 5px,0 0}
+details p{padding-bottom:22px}
+
+.risk{border-top:4px solid var(--ink)}
+.risk h2,.notice h2{font-size:clamp(28px,5vw,38px);margin-bottom:16px}
+.risk p+p{margin-top:14px}
+.join{background:var(--sign)}
+.join p{font-size:19px}
+.join .btn{margin:24px 0 18px}
+.fine,.join .fine{font-size:16px}
+.fine+.fine{margin-top:8px}
+form{display:flex;flex-wrap:wrap;gap:12px;align-items:end;max-width:620px}
+form div{flex:1 1 260px}
+form label{display:block;font-weight:700;margin-bottom:6px}
+form input{width:100%;font:inherit;padding:13px 14px;border:3px solid var(--ink);border-radius:0;background:#fff;color:var(--ink)}
+.join form .btn{margin:0}
+form+.fine{margin-top:16px}
+footer{background:var(--ink);color:#fff;padding:26px 0 36px;font-size:16px}
+
+/* Privacy page */
+.notice h1{font-size:clamp(44px,10vw,84px);margin:0 0 20px}
+.notice h2{margin:38px 0 10px}
+.notice ul{padding-left:20px}
+.notice li,.notice p+p{margin-top:10px}
+
+@media(min-width:760px){
+  section{padding:104px 0}
+  .two{grid-template-columns:1fr 1fr;gap:64px}
+  .rules li{grid-template-columns:96px 5fr 6fr;gap:0 24px;padding:24px 0}
+  .rules li::before{grid-row:auto}
+  .rules p{padding-top:3px}
+  .price{grid-template-columns:1fr 1fr;gap:64px;align-items:end}
+  .split{display:grid;grid-template-columns:5fr 7fr;gap:48px}
+  .floor .wrap{grid-template-columns:1fr 1fr;gap:64px}
+}
+@media(min-width:1000px){
+  .hero-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:end}
+  .hero-copy{padding-bottom:60px}
+  h1{font-size:min(9.3vw,110px);margin-top:44px}
+  .house{width:min(47vw,580px);margin:0 0 -1px}
+  .floor .wrap{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px}
+}
+@media(max-width:640px){
+  .top nav a:not(:last-child){display:none}
+  thead{position:absolute;left:-9999px}
+  tr,th,td{display:block;width:auto!important}
+  tbody tr{border-top:1px solid #a8a4a0;padding:14px 0}
+  tbody th,tbody td{border:0;padding:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flap,.slip{transition:none}.house.shut .flap{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero">
+  <div class="wrap top">
+    <a class="mark" href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5568 700" role="img" aria-label="Housebroken"><path fill="#141210" fill-rule="evenodd" d="M0 0L156 0L156 264L314 264L314 0L470 0L470 700L314 700L314 396L156 396L156 700L0 700ZM514 58L572 0L926 0L984 58L984 642L926 700L572 700L514 642ZM670 132L828 132L828 568L670 568ZM1028 0L1184 0L1184 568L1342 568L1342 0L1498 0L1498 642L1440 700L1086 700L1028 642ZM1542 58L1600 0L1954 0L2012 58L2012 226L1856 226L1856 132L1698 132L1698 284L1954 284L2012 342L2012 642L1954 700L1600 700L1542 642L1542 474L1698 474L1698 568L1856 568L1856 416L1600 416L1542 358ZM2056 0L2492 0L2492 132L2212 132L2212 284L2452 284L2452 416L2212 416L2212 568L2492 568L2492 700L2056 700ZM2536 0L2948 0L3006 58L3006 306L2962 350L3006 394L3006 642L2948 700L2536 700ZM2692 132L2850 132L2850 284L2692 284ZM2692 416L2850 416L2850 568L2692 568ZM3050 0L3462 0L3520 58L3520 360L3474 406L3520 452L3520 700L3364 700L3364 456L3206 456L3206 700L3050 700ZM3206 132L3364 132L3364 330L3206 330ZM3564 58L3622 0L3976 0L4034 58L4034 642L3976 700L3622 700L3564 642ZM3720 132L3878 132L3878 568L3720 568ZM4078 0L4234 0L4234 262L4366 0L4548 0L4390 330L4558 700L4376 700L4272 462L4234 532L4234 700L4078 700ZM4602 0L5038 0L5038 132L4758 132L4758 284L4998 284L4998 416L4758 416L4758 568L5038 568L5038 700L4602 700ZM5082 0L5252 0L5412 370L5412 0L5568 0L5568 700L5398 700L5238 330L5238 700L5082 700Z"/><path fill="#fff" d="M156 396L314 396L408 640L250 640Z"/></svg></a>
+    <nav aria-label="Main"><a href="#status">What works</a><a href="#faq">Questions</a><a href="#follow">Follow</a></nav>
+  </div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>Your bot, <span>house-trained.</span></h1>
+      <p>Prop firms have house rules. Bots don't read them. Housebroken sits between your strategy and your broker, and turns down orders that break the limits you set.</p>
+
+      <a class="btn" href="https://github.com/Yuve21/housebroken">Follow the launch on GitHub</a>
+
+      <p class="small">Still in development. No live order has gone through it, and there are no results to show you.</p>
+    </div>
+    <svg class="house" id="house" viewBox="0 0 860 700" aria-hidden="true">
+      <path fill="#141210" d="M0 0h156v264h328V0h156v700H484V396H156v304H0z"/>
+      <g class="slip"><path fill="#fff" stroke="#141210" stroke-width="10" d="M225 480h200v170H225z"/><text x="325" y="556" font-size="74" text-anchor="middle" fill="#141210">Buy 1</text><text x="325" y="626" font-size="58" text-anchor="middle" fill="#141210">+ stop</text></g>
+      <g class="flap"><path fill="#fff" d="M156 396h328v296H156z"/><text class="no" x="326" y="604" font-size="172" text-anchor="middle" fill="#141210">No.</text></g>
+    </svg>
+  </div>
+</header>
+
+<main id="main">
+<div class="floor">
+  <div class="wrap">
+    <div>
+      <h2 id="try">Try to get one past it</h2>
+      <p class="note">An illustration. It isn't connected to any market.</p>
+      <button class="btn" id="send" type="button">Send the order</button>
+      <div class="verdict" id="verdict" role="status"><b>Door's shut.</b><span>Send an order and see what it says.</span></div>
+    </div>
+    <div class="checks" role="group" aria-labelledby="try">
+      <label><input type="checkbox" id="c-gate"> Order sending is on</label>
+      <label><input type="checkbox" id="c-loss" checked> Daily loss is under your limit</label>
+      <label><input type="checkbox" id="c-pos" checked> Broker position is known</label>
+      <label><input type="checkbox" id="c-cap" checked> There's room under the contract cap</label>
+      <label><input type="checkbox" id="c-stop" checked> The entry has a stop price</label>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>House rules</h2>
+    <p class="lead">Your strategy decides when to trade. These decide if it gets to. You set the numbers.</p>
+    <ol class="rules">
+      <li><h3>No stop, no trade.</h3><p>An entry without a valid stop price is refused. When one does go out, its stop goes with it, in the same request.</p></li>
+      <li><h3>Prove the stop is there.</h3><p>After a fill, the bot checks that the stop is live at the broker. If it can't confirm that, it tries to close the position and takes no new entries.</p></li>
+      <li><h3>Hit the limit, go home.</h3><p>You set a daily loss limit and a trailing drawdown. Open losses count toward the daily limit. Reach a limit and the bot closes positions and stops entering.</p></li>
+      <li><h3>Not sure? Not trading.</h3><p>Unknown position, missing loss figure, or a broker that disagrees with the bot's own records: no new entries.</p></li>
+      <li><h3>Then check again.</h3><p>Once a minute by default. If the stop is gone or the position is wrong, the bot moves to close it and alerts you.</p></li>
+      <li><h3>Off until you say so.</h3><p>Installing it can't place a trade. You have to change one setting yourself.</p></li>
+    </ol>
+    <p class="lead">Your prop firm has its own rules and its own math. Theirs is the one that counts.</p>
+  </div>
+</section>
+
+<section class="status-table" id="status">
+  <div class="wrap">
+    <h2>What works, what doesn't</h2>
+    <table>
+      <caption>"Built" means written and tested against a simulated broker. It doesn't mean proven with real orders.</caption>
+      <thead><tr><th scope="col">Part</th><th scope="col">Status</th><th scope="col">The catch</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Stop sent with the entry</th><td class="st-in">Built</td><td>One contract only: Micro E-mini S&amp;P 500 (MES).</td></tr>
+        <tr><th scope="row">Daily loss and drawdown limits</th><td class="st-in">Built</td><td>Checked once a minute by default. A fast market can blow past a limit between checks.</td></tr>
+        <tr><th scope="row">Order switch, off by default</th><td class="st-in">Built</td><td>It blocks exits too. Don't turn it off while you're in a position.</td></tr>
+        <tr><th scope="row">Restart recovery</th><td class="st-in">Built</td><td>Compares its records with the broker before it enters anything new.</td></tr>
+        <tr><th scope="row">Your own strategy</th><td class="st-in">Built</td><td>You write it in TypeScript. Nothing runs until you name it in the settings.</td></tr>
+        <tr><th scope="row">Paper mode, replayed prices</th><td class="st-in">Built</td><td>No broker account needed. The sample prices are made up, not market data.</td></tr>
+
+        <tr><th scope="row">Broker connections</th><td class="st-part">Under review</td><td>We don't name any broker or platform until that's settled, and we can't promise yours will be on the list.</td></tr>
+
+        <tr><th scope="row">A live order</th><td class="st-no">Not yet</td><td>No live order has ever been accepted through it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="box">
+  <div class="wrap two">
+    <div><h2>In the box</h2><ul>
+      <li>All of the TypeScript source, running on your computer</li>
+      <li>The order path, the limits and the restart recovery above</li>
+      <li>Paper mode with sample prices. Paper-train it first.</li>
+      <li>One example that shows how to plug your strategy in. It isn't a trade idea, and it won't run while orders are on.</li>
+      <li>A setup guide</li>
+    </ul></div>
+    <div><h2>Not in the box</h2><ul>
+      <li>A strategy that makes money</li>
+      <li>Signals, copy trading or managed accounts</li>
+      <li>Advice on what, when or how much to trade</li>
+      <li>A brokerage account, API access or market data</li>
+      <li>Any promise about profits, or about passing an evaluation</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Fair questions</h2>
+    <div class="faq">
+    <details><summary>Does it make money?</summary><p>We have no profitable track record and make no claim that it will. We backtested our own strategies and found no demonstrated edge, so none of them is in here. Bring your own. The result is yours.</p></details>
+    <details><summary>Has it traded live?</summary><p>No. No live order has been accepted through it. The order path has been tested against simulated broker servers. When that changes, this answer will too.</p></details>
+    <details><summary>Can I try it without a broker?</summary><p>Once it's out, yes. Paper mode replays the sample prices with simulated fills and sends no orders. The prices are generated numbers, so a profit or loss on them means nothing.</p></details>
+    <details><summary>Can I still lose more than my stop?</summary><p>Yes. A stop turns into a market order when it triggers. In a gap or a fast market it can fill at a worse price. Software, internet and brokers fail too.</p></details>
+
+    <details><summary>When, and how much?</summary><p>No launch date, no price, nothing on sale. If that changes, we'll post a release on GitHub.</p></details>
+    <details><summary>Will it work with my broker?</summary><p>We can't say yet. Broker connections are under review, and following along doesn't mean yours will be supported.</p></details>
+    <details><summary>Will it work on my prop account?</summary><p>We can't say yet. Some firms ban bots completely, and the rules change often. It won't promise that you pass anything.</p></details>
+
+    <details><summary>Can you see my account?</summary><p>No. It runs on your computer with your own credentials. We don't run a server that receives them.</p></details>
+    <details><summary>Can you trade it for me?</summary><p>No. We don't log in to accounts, trade for anyone or give trading advice. We can help when the install breaks.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="risk" id="risk">
+  <div class="wrap split">
+    <h2>Risk disclosure</h2>
+    <div>
+    <p>Trading futures involves a substantial risk of loss and is not suitable for everyone. You can lose more than you deposit. Only trade with money you can afford to lose.</p>
+    <p>Automated trading adds its own risks. Bugs, wrong settings, lost connections, delayed data and rejected orders can all cause losses. Loss limits and stop orders reduce some risks, but they do not guarantee a maximum loss.</p>
+    <p>Housebroken is general-purpose software. Nothing on this page, in the toolkit or in our posts is financial advice, or a recommendation to buy or sell anything. We do not know your circumstances. Consider speaking to a licensed professional. Housebroken is not affiliated with or endorsed by any broker, exchange, trading platform or prop firm.</p>
+    </div>
+  </div>
+</section>
+
+<section class="join" id="follow">
+  <div class="wrap split">
+    <h2>Know when it's done</h2>
+
+    <div>
+    <p>News goes out as GitHub releases. Open the project, then pick Watch, Custom, Releases. You need a free GitHub account, and GitHub sends the notifications.</p>
+    <a class="btn" href="https://github.com/Yuve21/housebroken">Follow the launch on GitHub</a>
+    <p class="fine">Got a question? <a href="https://github.com/Yuve21/housebroken/issues">Open an issue</a>. Issues are public, so never post account details or passwords.</p>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Housebroken, an independent software project. Futures trading involves substantial risk of loss. <a href="#risk">Risk disclosure</a>. <a href="privacy.html">Privacy notice</a>.</div></footer>
+
+<script>
+// ── The door in the hero. It checks in the same order as the bot. The wording is simplified. ──
+const $ = id => document.getElementById(id);
+const checks = [
+  ['c-loss', "You hit the daily loss limit. It closes what's open and takes nothing new today."],
+  ['c-gate', "Order sending is off. That's how it ships. Tick the first box and try again."],
+  ['c-pos', "It doesn't know what you're holding, so it won't add to it."],
+  ['c-cap', "You're at the contract cap."],
+  ['c-stop', 'No stop price, no trade.'],
+];
+function show(state, title, text) {
+  $('house').setAttribute('class', `house ${state}`);
+  $('verdict').querySelector('b').textContent = title;
+  $('verdict').querySelector('span').textContent = text;
+}
+$('send').addEventListener('click', () => {
+  const failed = checks.find(([id]) => !$(id).checked);
+  show('', '', '');
+  $('house').getBoundingClientRect(); // restarts the animation when the answer is the same twice
+  if (failed) show('shut', 'No.', failed[1]);
+  else show('open', 'Out it goes.', "Entry and stop leave together. Now the bot checks that the stop is live. If it can't confirm that, it tries to close the position.");
+});
+checks.forEach(([id]) => $(id).addEventListener('change', () => show('', 'Changed.', 'Send it again.')));
+</script>
+</body>
+</html>
